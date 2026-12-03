@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Corban Tecnologías</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #0f172a; margin-bottom: 25px; }
+        label { display: block; text-align: left; margin-bottom: 8px; font-size: 0.85rem; color: #64748b; font-weight: 600; }
+        input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #1d4ed8; }
+        #error-msg { color: #ef4444; font-size: 0.9rem; display: none; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>SAGER-PC</h2>
+    <label>USUARIO</label>
+    <input type="text" id="user" placeholder="Ingrese usuario">
+    <label>CONTRASEÑA</label>
+    <input type="password" id="pass" placeholder="••••••••">
+    <button onclick="validar()">Entrar al Sistema</button>
+    <p id="error-msg">Credenciales incorrectas</p>
+</div>
+
+<script>
+    function validar() {
+        const u = document.getElementById("user").value;
+        const p = document.getElementById("pass").value;
+
+        // TODO: Configura credenciales locales antes de usar.
+        // No subas credenciales reales al repositorio.
+        const VALID_USER = "CAMBIAR_USUARIO";
+        const VALID_PASS = "CAMBIAR_CONTRASENA";
+
+        if (u === VALID_USER && p === VALID_PASS) {
+            // Guardamos el nombre para el "Bienvenido" en la otra página
+            localStorage.setItem("usuarioNombre", u);
+            // REDIRECCIÓN A LA PÁGINA PRINCIPAL
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("error-msg").style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

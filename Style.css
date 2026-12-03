@@ -1,0 +1,270 @@
+/* 1. Importación de Fuente */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* 2. Variables de Diseño */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary: #64748b;
+    --success: #02722b;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --bg-body: #f8fafc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. Estilos Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg-body); 
+    padding: 40px 20px;
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+/* 4. Encabezado */
+.header-app {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.img-logo-main {
+    height: 70px; 
+    width: auto;
+    object-fit: contain;
+}
+
+.welcome-info h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.system-tag {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* 5. Dashboard */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.menu-card {
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card .icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.menu-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.menu-card p {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* 6. Contenedores */
+.container { 
+    max-width: 900px; 
+    background: var(--white); 
+    padding: 35px; 
+    border-radius: 16px; 
+    box-shadow: var(--shadow); 
+    margin: 0 auto 30px; 
+    border: 1px solid var(--border);
+}
+
+/* 7. Formularios */
+label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+}
+
+select, input { 
+    width: 100%; 
+    padding: 12px 16px; 
+    margin-bottom: 20px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    font-size: 1rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* 8. Botones (CORREGIDO) */
+button { 
+    padding: 12px 24px; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    transition: 0.2s;
+}
+
+/* Estilo específico para Guardar Producto - NO AFECTA OTROS BOTONES */
+.btn-save {
+    background-color: var(--primary); /* Azul #2563eb */
+    margin-top: 10px;
+    margin-bottom: 25px;
+    display: inline-block;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-save:hover {
+    background-color: var(--primary-hover); /* Azul #1d4ed8 */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-logout { background-color: var(--danger); }
+.btn-logout:hover { background-color: #dc2626; }
+
+/* 9. Ticket */
+#ticket { 
+    margin-top: 30px; 
+    padding: 30px; 
+    border: 2px dashed #cbd5e1; 
+    background: #fffef3; 
+    border-radius: 12px;
+}
+
+/* 10. Mejora Visual Inventario */
+hr {
+    margin: 30px 0;
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+#buscador {
+    margin-bottom: 20px;
+}
+
+.tabla-productos {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+.tabla-productos th {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+}
+
+.tabla-productos td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Botones dentro de la tabla (✏️ y ❌) no cambian su tamaño */
+.tabla-productos button {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    margin: 2px;
+    color: inherit; /* Mantiene color de icono */
+}
+
+/* 11. Impresión */
+@media print {
+    .no-print,
+    .tabs,
+    .actions-header,
+    button {
+        display: none !important;
+    }
+
+    .report-section {
+        display: none !important;
+    }
+
+    .report-section.active {
+        display: block !important;
+    }
+
+    body {
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    th {
+        background: #000 !important;
+        color: #fff !important;
+    }
+
+    td {
+        border-bottom: 1px solid #ccc;
+    }
+
+    h3 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}

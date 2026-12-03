@@ -1,0 +1,53 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAGER-PC | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header-app no-print">
+    <div class="header-left">
+        <img src="IMG/logo.png" class="img-logo-main" alt="SAGER-PC">
+        <div class="welcome-info">
+            <h2>Bienvenido</h2>
+            <span class="system-tag">SAGER-PC v1.0</span>
+        </div>
+    </div>
+
+    <!-- ✅ Ahora usa la función del JS -->
+    <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+</div>
+
+<div class="container no-print">
+    <div class="menu-grid">
+
+        <!-- ✅ Estos ya llamarán correctamente a window.open -->
+        <div class="menu-card" onclick="abrirVentana('ventas-cotizaciones.html')">
+            <span class="icon">💰</span>
+            <h4>Vender / Cotizar</h4>
+            <p>Sistema de cobros</p>
+        </div>
+
+        <div class="menu-card" onclick="abrirVentana('inventario.html')">
+            <span class="icon">📦</span>
+            <h4>Inventario</h4>
+            <p>Control de stock</p>
+        </div>
+
+        <div class="menu-card" onclick="abrirVentana('admin.html')">
+            <span class="icon">🔐</span>
+            <h4>Administrador</h4>
+            <p>Reportes</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ SOLO dejas tu script principal -->
+<script src="Script.js"></script>
+
+</body>
+</html>

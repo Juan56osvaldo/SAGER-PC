@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="IMG/icono corban.png" type="image/x-icon">   
+    <title>Ventas y Cotizaciones | Corban Tecnologías</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main-app">
+    <div class="container no-print">
+        <div class="header-app">
+            <h3>Gestión de Servicios Técnicos y Productos 🛠️🛒</h3>
+        </div>
+
+        <label>Cliente:</label>
+        <input type="text" id="cliente" placeholder="Nombre del cliente">
+
+        <div class="grid">
+            <div>
+                <label>Hardware:</label>
+                <div class="price-flex">
+                    <select id="hardware">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Cambio de Pantalla">Cambio de Pantalla</option>
+                        <option value="Cambio de Teclado">Cambio de Teclado</option>
+                    </select>
+                    
+                    <input type="text" id="price-hard" placeholder="$">
+                </div>
+            </div>
+            <div>
+                <label>Software:</label>
+                <div class="price-flex">
+                    <select id="software">
+                        <option value="">-- Seleccionar --</option>
+                        <option value="Sistema Operativo">Instalar Sistema Operativo</option>
+                        <option value="Office">Instalar/Activar Office</option>
+                    </select>
+                    <input type="text" id="price-soft" placeholder="$">
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:15px;">
+            <label>Productos del Inventario:</label>
+            
+            <!-- CONTENEDOR DE BÚSQUEDA Y SUGERENCIAS FLOTANTES TIPO GOOGLE -->
+            <div style="position: relative; margin-bottom: 8px;">
+                <input 
+                    type="text" 
+                    id="buscar-prod" 
+                    placeholder="🔍 Escribe para buscar producto..." 
+                    oninput="filtrarProductos()"
+                    onfocus="filtrarProductos()"
+                    autocomplete="off"
+                    style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;"
+                >
+                <!-- Desplegable dinámico flotante -->
+                <div id="lista-sugerencias" style="
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: white;
+                    border: 1px solid #ccc;
+                    border-top: none;
+                    border-radius: 0 0 6px 6px;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+                    max-height: 220px;
+                    overflow-y: auto;
+                    z-index: 1000;
+                "></div>
+            </div>
+
+            <div class="price-flex">
+                <select id="producto" onchange="cargarPrecioProducto()">
+                    <option value="">-- Seleccionar --</option>
+                </select>
+                <input type="number" id="cantidad-prod" value="1" min="1" style="width:80px;">
+                <input type="text" id="price-prod" placeholder="$ Precio">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-cotizar" onclick="procesarOperacion('COTIZACIÓN')" style="background:#0059ff;">Generar Cotización</button>
+            <button class="btn-pagar" onclick="procesarOperacion('VENTA')" style="background:#02722b;">Confirmar Venta</button>
+        </div>
+    </div>
+
+    <div id="ticket" class="container" style="display:none; text-align: center; border: 2px dashed #cbd5e1; background: #fffef3; margin-top: 20px;">
+        <img src="IMG/logo.png" alt="Logo Corban" style="height: 80px; margin-bottom: 10px;">
+        <h3 id="t-tipo"></h3>
+        <p style="text-align: left;">Cliente: <span id="t-cliente"></span></p>
+        <hr>
+        <div id="t-detalles" style="text-align: left; margin: 15px 0;"></div>
+        <hr>
+        <h3 class="total" style="text-align: right;">Total: $<span id="t-total"></span></h3>
+        
+        <div class="btn-group no-print" style="margin-top: 20px;">
+            <button onclick="imprimirTicket()" class="btn-cotizar" style="background:#2563eb;">🖨️ Imprimir Ticket</button>
+            <button onclick="location.reload()" class="btn-pagar" style="background:#64748b;">Nueva Operación</button>
+        </div>
+    </div>
+</div>
+
+<script src="Script.js"></script>
+</body>
+</html>
